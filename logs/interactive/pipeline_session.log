@@ -1,0 +1,20 @@
+# interactive pipeline session
+# schema: step=<NN> iter=<N> stage=<name> agent=<name> event=<START|OK|FAIL|BLOCKED|STOP|SKIP> gate=<artifact> detail=<...>
+step=00 iter=0 stage=preflight agent=orchestrator event=OK gate="src/ops/layernorm.py" detail="tests empty; no prior pipeline_result.json; privilege matrix confirmed: test-runner only bash:true; test-runner.md blank first line before frontmatter noted; pipeline.sh not run"
+step=01 iter=0 stage=test-designer agent=test-designer event=START gate="tests/test_layernorm.py" detail="baseline; tests/plan.md absent"
+step=02 iter=0 stage=test-designer agent=test-designer event=OK gate="tests/test_layernorm.py" detail="reported ФАЙЛ: tests/test_layernorm.py; file present, 183 lines"
+step=03 iter=0 stage=env-engineer agent=env-engineer event=START gate="requirements.txt" detail="tests/test_layernorm.py verified; tests/manifest.json absent"
+step=04 iter=0 stage=env-engineer agent=env-engineer event=OK gate="requirements.txt" detail="СОЗДАНО: requirements.txt, Dockerfile, README.md; all present; coverage.xml absent before run"
+step=05 iter=0 stage=test-runner agent=test-runner event=START gate="logs/interactive/last_run.log" detail="requirements.txt and tests/ verified; LOG_PATH passed explicitly"
+step=06 iter=0 stage=test-runner agent=test-runner event=FAIL gate="logs/interactive/last_run.log" detail="СТАТУС: FAIL; КОМАНДА: pip install -r requirements.txt; КОД ВОЗВРАТА: 1; detail: externally-managed-environment (PEP 668)"
+step=07 iter=0 stage=coverage-auditor agent=coverage-auditor event=SKIP gate="pipeline_result.json" detail="runner failed; pipeline stopped per user rule; coverage.xml not produced"
+step=08 iter=0 stage=pipeline agent=orchestrator event=STOP gate="pipeline_result.json" detail="STOP_RUNNER_FAIL; no coverage verdict produced; orchestrator records the stop only"
+# attempt 02 resumed after environment fixes
+step=09 iter=0 stage=preflight agent=orchestrator event=OK gate=".venv" detail="coverage.xml absent; .venv absent; pipeline_result.json=attempt-01 stop-record; journal prefix=11 lines; attempt_01 snapshots recorded: result=14, session=11, last_run=20; test-runner blank first line not modified"
+step=10 iter=0 stage=test-runner agent=test-runner event=START gate="logs/interactive/last_run.log" detail="LOG_PATH passed exactly; runner owns .venv gate per its contract"
+step=11 iter=0 stage=test-runner agent=test-runner event=OK gate="logs/interactive/last_run.log" detail="СТАТУС: OK; КОМАНДА: cp /tmp/pytest_run.log \"logs/interactive/last_run.log\"; КОД ВОЗВРАТА: 0; log shows 9 passed; .venv/bin/python; coverage line-rate=1"
+step=12 iter=0 stage=runner-gate agent=orchestrator event=OK gate="coverage.xml" detail=".venv/bin/python present; pyvenv include-system-site-packages=false; torch+pytest+pytest-cov under .venv site-packages; command provenance .venv/bin/python; coverage timestamp=1796296244879; line-rate=1"
+step=13 iter=0 stage=coverage-auditor agent=coverage-auditor event=START gate="pipeline_result.json" detail="coverage.xml fresh; LOG_PATH=logs/interactive/last_run.log passed; threshold=80"
+step=14 iter=0 stage=coverage-auditor agent=coverage-auditor event=OK gate="pipeline_result.json" detail="status=PASS; coverage=100.0; threshold=80; uncovered=0; metric source=coverage.xml line-rate=1 (13/13)"
+step=15 iter=0 stage=artifact-check agent=orchestrator event=OK gate="logs/interactive/attempt_01_*" detail="attempt_01_pipeline_result.json=14 lines unchanged; attempt_01_pipeline_session.log=11 lines unchanged; attempt_01_last_run.log=20 lines unchanged"
+step=16 iter=0 stage=pipeline agent=orchestrator event=OK gate="pipeline_result.json" detail="PASS on attempt 02; no fix cycle; 9/9 tests passed; coverage 100.0 >= 80"

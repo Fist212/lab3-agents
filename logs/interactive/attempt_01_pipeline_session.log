@@ -1,0 +1,11 @@
+# interactive pipeline session
+# schema: step=<NN> iter=<N> stage=<name> agent=<name> event=<START|OK|FAIL|BLOCKED|STOP|SKIP> gate=<artifact> detail=<...>
+step=00 iter=0 stage=preflight agent=orchestrator event=OK gate="src/ops/layernorm.py" detail="tests empty; no prior pipeline_result.json; privilege matrix confirmed: test-runner only bash:true; test-runner.md blank first line before frontmatter noted; pipeline.sh not run"
+step=01 iter=0 stage=test-designer agent=test-designer event=START gate="tests/test_layernorm.py" detail="baseline; tests/plan.md absent"
+step=02 iter=0 stage=test-designer agent=test-designer event=OK gate="tests/test_layernorm.py" detail="reported ФАЙЛ: tests/test_layernorm.py; file present, 183 lines"
+step=03 iter=0 stage=env-engineer agent=env-engineer event=START gate="requirements.txt" detail="tests/test_layernorm.py verified; tests/manifest.json absent"
+step=04 iter=0 stage=env-engineer agent=env-engineer event=OK gate="requirements.txt" detail="СОЗДАНО: requirements.txt, Dockerfile, README.md; all present; coverage.xml absent before run"
+step=05 iter=0 stage=test-runner agent=test-runner event=START gate="logs/interactive/last_run.log" detail="requirements.txt and tests/ verified; LOG_PATH passed explicitly"
+step=06 iter=0 stage=test-runner agent=test-runner event=FAIL gate="logs/interactive/last_run.log" detail="СТАТУС: FAIL; КОМАНДА: pip install -r requirements.txt; КОД ВОЗВРАТА: 1; detail: externally-managed-environment (PEP 668)"
+step=07 iter=0 stage=coverage-auditor agent=coverage-auditor event=SKIP gate="pipeline_result.json" detail="runner failed; pipeline stopped per user rule; coverage.xml not produced"
+step=08 iter=0 stage=pipeline agent=orchestrator event=STOP gate="pipeline_result.json" detail="STOP_RUNNER_FAIL; no coverage verdict produced; orchestrator records the stop only"

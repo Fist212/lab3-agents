@@ -1,0 +1,14 @@
+{
+  "status": "FAIL",
+  "coverage": null,
+  "threshold": 80,
+  "uncovered": [],
+  "recommendation": "Fix the environment and rerun the pipeline: create a virtual environment (python3 -m venv .venv && . .venv/bin/activate) or run test-runner inside the provided Docker image, then rerun test-runner. No coverage verdict exists because coverage-auditor was not invoked.",
+  "error": {
+    "stage": "test-runner",
+    "command": "pip install -r requirements.txt",
+    "return_code": 1,
+    "detail": "externally-managed-environment (PEP 668); system Python refuses package installation"
+  },
+  "source": "orchestrator-stop-record"
+}
