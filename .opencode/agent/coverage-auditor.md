@@ -1,7 +1,6 @@
-
 ---
 description: Анализирует отчёт покрытия и выносит вердикт
-mode: subagent
+mode: all
 model: opencode/mimo-v2.6-flash-free
 temperature: 0.1
 tools:

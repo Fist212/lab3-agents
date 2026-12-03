@@ -3,5 +3,5 @@
   "coverage": 100.0,
   "threshold": 80,
   "uncovered": [],
-  "recommendation": "No additional tests required; coverage meets threshold."
+  "recommendation": null
 }

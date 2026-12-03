@@ -1,6 +1,6 @@
 ---
 description: Настраивает окружение и зависимости проекта
-mode: subagent
+mode: all
 model: opencode/mimo-v2.6-flash-free
 temperature: 0.1
 tools:

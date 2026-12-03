@@ -1,6 +1,6 @@
 ---
 description: Генерирует pytest-тесты для PyTorch-операторов
-mode: subagent
+mode: all
 model: opencode/mimo-v2.6-flash-free
 temperature: 0.1
 tools:

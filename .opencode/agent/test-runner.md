@@ -1,7 +1,6 @@
-
 ---
 description: Запускает автотесты и сохраняет отчёты
-mode: subagent
+mode: all
 model: opencode/deepseek-v4.1-flash-free
 temperature: 0.1
 tools:
